@@ -1,0 +1,425 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-gold: #d4af37;
+  --primary-gold-glow: rgba(212, 175, 55, 0.5);
+  --primary-gold-dark: #aa8529;
+  --bg-dark: #0a0404; /* Very dark rich cinema red/black */
+  --bg-glass: rgba(26, 5, 5, 0.4);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-main: #fceecb;
+  --text-muted: #c9bc9e;
+  --error: #ff4d4d;
+  --success: #00e676;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-dark);
+  background-image: 
+    linear-gradient(135deg, rgba(82, 11, 11, 0.2) 0%, var(--bg-dark) 100%),
+    radial-gradient(circle at 50% 0%, #3d0c0c 0%, transparent 70%);
+  color: var(--text-main);
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Cinematic Background Orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(184, 49, 49, 0.15);
+  top: -100px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(212, 175, 55, 0.1);
+  bottom: -50px;
+  right: -50px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: rgba(138, 30, 30, 0.15);
+  top: 40%;
+  left: 60%;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -30px); }
+  100% { transform: translate(-20px, 40px); }
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: 540px;
+  padding: 45px 35px;
+  border-radius: 24px;
+  position: relative;
+  z-index: 1;
+  animation: slideUpFade 0.8s ease-out forwards;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(30, 5, 5, 0.7), rgba(10, 2, 2, 0.8));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(212, 175, 55, 0.05);
+}
+
+.filter-glass {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 25px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 40px;
+}
+
+.title-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.header h1 {
+  font-family: "Playfair Display", serif;
+  color: var(--primary-gold);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+  position: relative;
+  z-index: 2;
+  text-transform: uppercase;
+}
+
+.header .subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+/* Inputs */
+.step-card {
+  margin-bottom: 30px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-gold);
+  font-size: 18px;
+  opacity: 0.8;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.text-input {
+  width: 100%;
+  padding: 16px 20px 16px 55px; /* space for icon */
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.text-input::placeholder {
+  color: rgba(252, 238, 203, 0.4);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  background: rgba(20, 5, 5, 0.6);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.text-input:focus + .icon, .input-group:focus-within .icon {
+  opacity: 1;
+  text-shadow: 0 0 8px var(--primary-gold-glow);
+}
+
+.readonly-input {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--primary-gold);
+  border-style: dashed;
+  font-size: 14px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* Golden Buttons */
+.custom-file-upload, .btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 30px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+  color: #1a0505;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  border-radius: 14px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.custom-file-upload::before, .btn-wa::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.6s ease;
+}
+
+.custom-file-upload:hover::before, .btn-wa:hover::before {
+  left: 150%;
+}
+
+.custom-file-upload:hover, .btn-wa:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6);
+}
+
+.custom-file-upload:active, .btn-wa:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.custom-file-upload i, .btn-wa i {
+  font-size: 18px;
+}
+
+.btn-wa {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: white;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+}
+
+.btn-wa:hover {
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+}
+
+.btn-retry {
+  margin-top: 15px;
+  background: linear-gradient(135deg, #ff4d4d 0%, #cc0000 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  border-radius: 14px;
+  font-size: 15px;
+  border: none;
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-retry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 77, 77, 0.5);
+}
+
+.btn-retry:active {
+  transform: translateY(1px);
+}
+
+.instruction-text {
+  font-size: 12px;
+  color: rgba(252, 238, 203, 0.5);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* Status Box */
+.status-box {
+  margin-top: 25px;
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-left: 4px solid var(--primary-gold);
+  border-right: 4px solid var(--primary-gold);
+  transition: all 0.3s ease;
+  line-height: 1.4;
+}
+
+.status-box.error {
+  border-color: var(--error);
+  color: var(--error);
+  background: rgba(255, 77, 77, 0.1);
+}
+
+.status-box.success {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(0, 230, 118, 0.1);
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(212, 175, 55, 0.3);
+  border-top-color: var(--primary-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Canvas Area */
+.canvas-container {
+  margin-top: 35px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+canvas {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+}
+
+canvas:hover {
+  transform: scale(1.05);
+}
+
+/* WhatsApp Section */
+.wa-section {
+  margin-top: 35px;
+  animation: slideUpFade 0.6s ease-out forwards;
+}
+
+.wa-section h3 {
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wa-section h3 i {
+  color: #25D366;
+}
+
+.wa-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Utils */
+.hidden {
+  display: none !important;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 30px 20px;
+  }
+  .header h1 {
+    font-size: 26px;
+  }
+}
