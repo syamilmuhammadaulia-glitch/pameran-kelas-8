@@ -260,10 +260,13 @@ btnSendWA.addEventListener("click", () => {
 
 Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
-Terima kasih telah berkunjung ke pameran karya kami. Hasil foto Anda sudah siap dan dapat diunduh melalui tautan Google Drive di bawah ini:
+Halo Ayah/bunda atau Ananda! Kami dari Tim Photobooth kelas 8! Terima kasih telah berkunjung ke pameran karya kami. Hasil foto Ayah/bunda dan ananda sudah siap! dapat diunduh melalui tautan Google Drive di bawah ini:
 
 Link Foto: ${link}
 
+Terimakasih banyak! sampai jumpa di pameran tahun berikutnya ~
+
+(Ini adalah Pesan Otomatis)
 --------------------------------------------
 🌟 INFO SPMB TA. 2026/2027 🌟
 
